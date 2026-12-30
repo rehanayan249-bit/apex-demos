@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>POMPON Flors | Elegant Floral Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #fffafb; color: #3d2b2b; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Bodoni Moda', serif; }
+        .diagonal-watermark {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 8vw; font-weight: 900; color: rgba(61, 43, 43, 0.02); pointer-events: none; z-index: 0; white-space: nowrap;
+        }
+        .pill-watermark {
+            position: fixed; bottom: 20px; right: 20px; background: #3d2b2b; color: #fffafb;
+            padding: 8px 16px; border-radius: 99px; font-size: 12px; z-index: 100;
+        }
+        .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=2080&auto=format&fit=crop');
+            background-attachment: fixed; background-size: cover; background-position: center;
+        }
+        .stagger-in { opacity: 0; transform: translateY(40px); }
+        .view { display: none; }
+        .view.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="diagonal-watermark">APEX DEMO</div>
+    <div class="pill-watermark">Demo by Apex Web Studios</div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center mix-blend-difference text-white">
+        <div class="text-3xl font-serif tracking-widest uppercase cursor-pointer" onclick="showView('home')">Pompon</div>
+        <div class="flex items-center gap-6 text-xs tracking-widest uppercase">
+            <button onclick="setLanguage('es')" id="btn-es" class="font-bold opacity-100 transition-opacity">ES</button>
+            <button onclick="setLanguage('en')" id="btn-en" class="font-bold opacity-40 transition-opacity">EN</button>
+        </div>
+    </nav>
+
+    <!-- Home View -->
+    <main id="home-view" class="view active">
+        <header class="h-screen relative flex items-center justify-center text-center px-4 overflow-hidden">
+            <div class="absolute inset-0 parallax-bg opacity-40"></div>
+            <div class="relative z-10">
+                <h1 class="text-7xl md:text-9xl mb-8 italic stagger-in" data-i18n="hero_title">Poesía en Flores</h1>
+                <p class="text-lg uppercase tracking-[0.3em] font-light stagger-in" data-i18n="hero_subtitle">Ramos exclusivos para momentos inolvidables</p>
+                <div class="mt-12 stagger-in">
+                    <button onclick="showView('collection')" class="inline-block border-b border-current pb-2 px-4 hover:opacity-50 transition-opacity uppercase text-xs tracking-widest" data-i18n="hero_btn">Explorar Colección</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Featured Products -->
+        <section class="py-32 px-6 max-w-7xl mx-auto">
+            <div class="flex justify-between items-baseline mb-20">
+                <h2 class="text-5xl italic stagger-in" data-i18n="featured_title">Nuestros Favoritos</h2>
+                <button onclick="showView('collection')" class="uppercase text-[10px] tracking-widest font-bold border-b border-black stagger-in" data-i18n="view_all">Ver Todos</button>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12" id="featured-grid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <section id="collection" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-24 items-center">
+                <div class="stagger-in">
+                    <img src="https://images.unsplash.com/photo-1527061011665-3652c757a4d4?q=80&w=1972&auto=format&fit=crop" class="w-full aspect-[3/4] object-cover rounded-sm shadow-2xl" alt="Floral Arrangement">
+                </div>
+                <div class="stagger-in">
+                    <span class="text-xs uppercase tracking-widest opacity-50 mb-4 block" data-i18n="sec_1_label">Nuestra Esencia</span>
+                    <h2 class="text-6xl mb-8 leading-tight" data-i18n="sec_1_title">El arte de regalar emociones.</h2>
+                    <p class="text-lg font-light leading-relaxed mb-10 opacity-70" data-i18n="sec_1_desc">En POMPON, cada tallo es seleccionado por su belleza y frescura. Creamos piezas únicas que hablan sin palabras.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-[#f9f3f4] py-32 px-6">
+            <div class="max-w-xl mx-auto text-center">
+                <h2 class="text-5xl mb-16 italic stagger-in" data-i18n="order_title">Haz tu pedido</h2>
+                <p class="mb-12 font-light stagger-in" data-i18n="order_subtitle">Contacta con nosotros vía WhatsApp para pedidos personalizados o asesoramiento.</p>
+                <div class="flex flex-col gap-4 stagger-in">
+                    <a href="https://wa.me/34637275758" class="bg-[#3d2b2b] text-white py-5 rounded-full uppercase text-xs tracking-widest font-bold hover:bg-black transition-colors">
+                        WhatsApp 1: +34 637 27 57 58
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-20 px-6 text-center">
+            <p class="text-[10px] uppercase opacity-30 tracking-[0.4em]" data-i18n="disclaimer">Imágenes de stock para fines demostrativos. No son fotografías reales de la tienda.</p>
+        </footer>
+    </main>
+
+    <!-- Collection View -->
+    <section id="collection-view" class="view pt-40 px-6 max-w-7xl mx-auto min-h-screen">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+            <h2 class="text-7xl italic" data-i18n="collection_title">La Colección</h2>
+            <div class="flex gap-6 border-b border-black/10 pb-2" id="category-filters">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-16 pb-32" id="collection-grid">
+            <!-- Injected via JS -->
+        </div>
+    </section>
+
+    <!-- Product View -->
+    <section id="product-view" class="view pt-40 px-6 max-w-7xl mx-auto min-h-screen">
+        <button onclick="showView('collection')" class="mb-12 flex items-center gap-2 font-bold uppercase text-[10px] tracking-widest opacity-40">
+            ← <span data-i18n="back">Volver</span>
+        </button>
+        <div id="product-detail" class="grid md:grid-cols-2 gap-24 items-center">
+            <!-- Injected via JS -->
+        </div>
+    </section>
+
+    <script>
+        const products = [
+            { id: 1, name: "Spring Breeze", price: "45.00", category: "Bouquets", image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=2080&auto=format&fit=crop", desc_es: "Una mezcla ligera de tulipanes, margaritas y verdes de temporada.", desc_en: "A light mix of tulips, daisies, and seasonal greenery." },
+            { id: 2, name: "Red Passion", price: "60.00", category: "Bouquets", image: "https://images.unsplash.com/photo-1548849179-663ef697c453?q=80&w=2070&auto=format&fit=crop", desc_es: "Rosas rojas premium de tallo largo con eucalipto.", desc_en: "Premium long-stemmed red roses with eucalyptus." },
+            { id: 3, name: "White Lily", price: "55.00", category: "Bouquets", image: "https://images.unsplash.com/photo-1527061011665-3652c757a4d4?q=80&w=1972&auto=format&fit=crop", desc_es: "Elegantes lirios blancos y hortensias.", desc_en: "Stunning white lilies and hydrangeas." },
+            { id: 4, name: "Wild Garden", price: "40.00", category: "Bouquets", image: "https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=1965&auto=format&fit=crop", desc_es: "Flores de campo rústicas con un toque bohemio.", desc_en: "Rustic field flowers with a bohemian touch." },
+            { id: 5, name: "Pastel Dream", price: "50.00", category: "Gift Boxes", image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop", desc_es: "Peonías rosa suave y claveles en una caja de lujo.", desc_en: "Soft pink peonies and carnations in a luxury gift box." }
+        ];
+
+        let currentLang = 'es';
+
+        const translations = {
+            es: {
+                hero_title: "Poesía en Flores",
+                hero_subtitle: "Ramos exclusivos para momentos inolvidables",
+                hero_btn: "Explorar Colección",
+                featured_title: "Nuestros Favoritos",
+                view_all: "Ver Todos",
+                collection_title: "La Colección",
+                back: "Volver",
+                buy: "Pedir por WhatsApp",
+                qty: "Cantidad",
+                sec_1_label: "Nuestra Esencia",
+                sec_1_title: "El arte de regalar emociones.",
+                sec_1_desc: "En POMPON, cada tallo es seleccionado por su belleza y frescura. Creamos piezas únicas que hablan sin palabras.",
+                order_title: "Haz tu pedido",
+                order_subtitle: "Contacta con nosotros vía WhatsApp para pedidos personalizados o asesoramiento.",
+                disclaimer: "Imágenes de stock para fines demostrativos. No son fotografías reales de la tienda."
+            },
+            en: {
+                hero_title: "Poetry in Flowers",
+                hero_subtitle: "Exclusive bouquets for unforgettable moments",
+                hero_btn: "Explore Collection",
+                featured_title: "Our Favorites",
+                view_all: "View All",
+                collection_title: "The Collection",
+                back: "Back",
+                buy: "Order via WhatsApp",
+                qty: "Quantity",
+                sec_1_label: "Our Essence",
+                sec_1_title: "The art of gifting emotions.",
+                sec_1_desc: "At POMPON, every stem is selected for its beauty and freshness. We create unique pieces that speak without words.",
+                order_title: "Place your order",
+                order_subtitle: "Contact us via WhatsApp for personalized orders or advice.",
+                disclaimer: "Stock images for demo purposes. Not actual photos of the shop."
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.innerText = translations[lang][key];
+            });
+            document.getElementById('btn-es').style.opacity = lang === 'es' ? '1' : '0.4';
+            document.getElementById('btn-en').style.opacity = lang === 'en' ? '1' : '0.4';
+            document.documentElement.lang = lang;
+            renderProducts();
+            renderCollection();
+        }
+
+        function showView(viewId, productId = null) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId + '-view').classList.add('active');
+            window.scrollTo(0,0);
+            if (productId) renderProductDetail(productId);
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('featured-grid');
+            if (!container) return;
+            container.innerHTML = products.slice(0, 4).map(p => `
+                <div class="cursor-pointer group" onclick="showView('product', ${p.id})">
+                    <div class="overflow-hidden rounded-sm mb-6 aspect-[3/4]">
+                        <img src="${p.image}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <h4 class="text-xl uppercase tracking-widest mb-2">${p.name}</h4>
+                    <p class="font-serif italic opacity-60">${p.price}€</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCollection(filter = 'All') {
+            const grid = document.getElementById('collection-grid');
+            const filters = document.getElementById('category-filters');
+            if (!grid) return;
+
+            const categories = ['All', ...new Set(products.map(p => p.category))];
+            filters.innerHTML = categories.map(c => `
+                <button onclick="renderCollection('${c}')" class="uppercase text-[10px] tracking-widest font-bold transition-all ${filter === c ? 'opacity-100' : 'opacity-30'}">
+                    ${c}
+                </button>
+            `).join('');
+
+            const filtered = filter === 'All' ? products : products.filter(p => p.category === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="cursor-pointer group" onclick="showView('product', ${p.id})">
+                    <div class="overflow-hidden rounded-sm mb-6 aspect-[3/4]">
+                        <img src="${p.image}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <h4 class="text-xl uppercase tracking-widest mb-2">${p.name}</h4>
+                    <p class="font-serif italic opacity-60">${p.price}€</p>
+                </div>
+            `).join('');
+        }
+
+        function renderProductDetail(id) {
+            const p = products.find(prod => prod.id === id);
+            const container = document.getElementById('product-detail');
+            container.innerHTML = `
+                <div class="stagger-in opacity-100 translate-y-0">
+                    <img src="${p.image}" class="w-full rounded-sm shadow-2xl aspect-[3/4] object-cover">
+                </div>
+                <div class="stagger-in opacity-100 translate-y-0 text-left">
+                    <span class="text-[10px] uppercase tracking-[0.3em] opacity-40 mb-6 block">${p.category}</span>
+                    <h2 class="text-7xl md:text-8xl mb-8 italic">${p.name}</h2>
+                    <p class="text-4xl font-serif mb-12">${p.price}€</p>
+                    <p class="text-lg font-light mb-16 leading-relaxed opacity-70">${currentLang === 'es' ? p.desc_es : p.desc_en}</p>
+                    
+                    <div class="flex items-center gap-10 mb-16">
+                        <span class="text-[10px] uppercase tracking-widest font-bold">${translations[currentLang].qty}</span>
+                        <div class="flex items-center border-b border-black pb-2 gap-10">
+                            <button onclick="this.nextElementSibling.innerText = Math.max(1, parseInt(this.nextElementSibling.innerText) - 1)">-</button>
+                            <span class="text-xl font-serif">1</span>
+                            <button onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1">+</button>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/34637275758?text=Hola! Quiero pedir ${p.name}" class="bg-[#3d2b2b] text-white w-full block py-6 rounded-full text-center uppercase text-xs tracking-widest font-bold hover:bg-black transition-all">
+                        ${translations[currentLang].buy}
+                    </a>
+                </div>
+            `;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+        function initAnimations() {
+            document.querySelectorAll('.stagger-in').forEach(el => {
+                gsap.to(el, {
+                    scrollTrigger: { trigger: el, start: "top 95%" },
+                    opacity: 1, y: 0, duration: 1.5, ease: "power4.out"
+                });
+            });
+        }
+
+        window.onload = () => {
+            renderProducts();
+            renderCollection();
+            initAnimations();
+        };
+    </script>
+</body>
+</html>
