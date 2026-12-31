@@ -33,19 +33,24 @@
         .collection-card{border:1px solid rgba(255,255,255,.12);padding:2rem;background:rgba(255,255,255,.04);transition:.3s}
         .collection-card:hover{border-color:var(--gold);transform:translateY(-4px)}
         .about-photo{width:240px;height:240px;max-width:70vw;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.55);margin:0 auto}
+    
+        #langToggle{flex:0 0 auto;position:relative;z-index:60;pointer-events:auto;cursor:pointer;background:rgba(0,0,0,.55);border:1px solid var(--gold);color:#fff;padding:.45rem .7rem;font-weight:700;font-size:.85rem;letter-spacing:.08em;border-radius:999px;min-width:76px;min-height:40px}
+        #langToggle .on{color:var(--gold)}
+        #langToggle .off{opacity:.45}
+        nav .nav-scroll{min-width:0}
     </style>
 </head>
 <body>
     <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md p-6 flex justify-between items-center border-b border-white/10">
         <div class="text-2xl font-bold font-serif tracking-tighter">REHMAT</div>
-        <div class="flex gap-4 md:gap-8 font-light text-sm md:text-base overflow-x-auto whitespace-nowrap items-center">
+        <div class="nav-scroll flex gap-4 md:gap-8 font-light text-sm md:text-base overflow-x-auto whitespace-nowrap items-center">
             <span class="nav-link" onclick="showView('home')">Home</span>
-            <span class="nav-link" onclick="showView('services')">Services</span>
-            <span class="nav-link" onclick="showView('collection')">Collection</span>
-            <span class="nav-link" onclick="showView('about')">About</span>
-            <span class="nav-link" onclick="showView('contact')">Contact</span>
-            <button onclick="toggleLang()" class="gold-text font-bold uppercase text-sm border border-gold px-2 py-1" id="langToggle">EN</button>
+            <span class="nav-link" onclick="showView('services')" data-es="Servicios" data-en="Services">Servicios</span>
+            <span class="nav-link" onclick="showView('collection')" data-es="Colección" data-en="Collection">Colección</span>
+            <span class="nav-link" onclick="showView('about')" data-es="Sobre Mí" data-en="About">Sobre Mí</span>
+            <span class="nav-link" onclick="showView('contact')" data-es="Contacto" data-en="Contact">Contacto</span>
         </div>
+        <button type="button" id="langToggle" aria-label="Cambiar idioma / Switch language" title="ES / EN"><span id="langES" class="on">ES</span> | <span id="langEN" class="off">EN</span></button>
     </nav>
 
     <div id="home" class="view active-view">
@@ -103,7 +108,7 @@
                 <p class="text-gray-300 leading-relaxed mb-6" data-es="Con años de experiencia detrás de la máquina y la navaja, me especializo en degradados precisos, cortes clásicos y modernos, arreglo de barba y afeitado tradicional, además de cortes para niños con paciencia y buen trato. Trabajo cada cabeza con calma, escucho lo que buscas, te aconsejo según tu tipo de pelo y tu estilo, y cuido cada detalle hasta el último perfilado. Para mí, la calidad no se negocia: herramientas limpias, productos de confianza y un acabado que dura." data-en="With years of experience behind the clippers and the razor, I specialise in precise fades, classic and modern cuts, beard shaping and traditional wet shaves, as well as children's cuts done with patience and care. I work on every head calmly, I listen to what you're looking for, I advise you based on your hair type and your style, and I take care of every detail right down to the final line-up. For me, quality is non-negotiable: clean tools, trusted products and a finish that lasts.">Con años de experiencia detrás de la máquina y la navaja, me especializo en degradados precisos, cortes clásicos y modernos, arreglo de barba y afeitado tradicional, además de cortes para niños con paciencia y buen trato. Trabajo cada cabeza con calma, escucho lo que buscas, te aconsejo según tu tipo de pelo y tu estilo, y cuido cada detalle hasta el último perfilado. Para mí, la calidad no se negocia: herramientas limpias, productos de confianza y un acabado que dura.</p>
                 <p class="text-gray-300 leading-relaxed mb-6" data-es="Rehmat Perruqueria es un espacio cercano y familiar, abierto a todos: vecinos de toda la vida, clientes nuevos, jóvenes que buscan el degradado perfecto y padres que traen a sus hijos por primera vez. Aquí no eres un número, eres parte de la casa. Ven, siéntate, relájate y déjame cuidar tu imagen. Reserva tu cita por WhatsApp o llamada, y sal de aquí con el estilo que mereces. ¡Te espero!" data-en="Rehmat Perruqueria is a warm, family space, open to everyone: lifelong neighbours, new clients, young guys looking for the perfect fade and fathers bringing their sons for their first cut. Here you're not a number, you're part of the house. Come in, sit down, relax and let me take care of your image. Book your appointment by WhatsApp or call, and walk out with the style you deserve. I'll be waiting for you!">Rehmat Perruqueria es un espacio cercano y familiar, abierto a todos: vecinos de toda la vida, clientes nuevos, jóvenes que buscan el degradado perfecto y padres que traen a sus hijos por primera vez. Aquí no eres un número, eres parte de la casa. Ven, siéntate, relájate y déjame cuidar tu imagen. Reserva tu cita por WhatsApp o llamada, y sal de aquí con el estilo que mereces. ¡Te espero!</p>
                 <p class="text-gray-400 leading-relaxed mb-6" data-es="Carrer d'Arnau d'Oms 60, 08016 Barcelona. Reserva tu cita por WhatsApp o llamada." data-en="Carrer d'Arnau d'Oms 60, 08016 Barcelona. Book your appointment by WhatsApp or call.">Carrer d'Arnau d'Oms 60, 08016 Barcelona.</p>
-                <div class="gold-text text-xl font-bold">4.6 ★ (16 reviews)</div>
+                <div class="gold-text text-xl font-bold" data-es="4.6 ★ (16 reseñas)" data-en="4.6 ★ (16 reviews)">4.6 ★ (16 reseñas)</div>
             </div>
         </div>
     </div>
@@ -117,7 +122,7 @@
             </div>
             <div class="p-8 bg-white/5">
                 <h3 class="font-bold mb-2" data-es="Horario" data-en="Hours">Horario</h3>
-                <p class="text-gray-400 text-sm">Mon-Sat: 10:00 - 21:00</p>
+                <p class="text-gray-400 text-sm" data-es="Lun-Sáb: 10:00 - 21:00" data-en="Mon-Sat: 10:00 - 21:00">Lun-Sáb: 10:00 - 21:00</p>
             </div>
             <div class="p-8 bg-white/5">
                 <h3 class="font-bold mb-2" data-es="Contacto" data-en="Phone">Contacto</h3>
@@ -136,6 +141,8 @@
     </div>
 
     <script>
+        let isES = true;
+        try { isES = localStorage.getItem('rehmat-lang') !== 'en'; } catch(e) {}
         const services = [
             { es: "Corte de Cabello", en: "Haircut", price: "15 EUR", dur: "30min" },
             { es: "Barba y Afeitado", en: "Beard & Shave", price: "12 EUR", dur: "30min" },
@@ -149,30 +156,34 @@
             const container = document.querySelector('#services .grid');
             container.innerHTML = services.map(s => `
                 <div class="p-8 border border-white/10 hover:border-gold transition-colors group">
-                    <h3 class="text-2xl font-bold mb-2 group-hover:text-gold" data-es="${s.es}" data-en="${s.en}">${s.es}</h3>
-                    <p class="text-gray-400 text-sm mb-4">Professional precision cut</p>
+                    <h3 class="text-2xl font-bold mb-2 group-hover:text-gold" data-es="${s.es}" data-en="${s.en}">${isES ? s.es : s.en}</h3>
+                    <p class="text-gray-400 text-sm mb-4" data-es="Corte profesional de precisión" data-en="Professional precision cut">Corte profesional de precisión</p>
                     <div class="flex justify-between items-center mt-6">
-                        <span class="text-gold font-bold">From ${s.price}</span>
+                        <span class="gold-text font-bold" data-es="Desde ${s.price}" data-en="From ${s.price}">Desde ${s.price}</span>
                         <span class="text-sm">${s.dur}</span>
                     </div>
                 </div>
             `).join('');
         }
 
-        let isES = true;
-        function toggleLang() {
-            isES = !isES;
-            document.querySelectorAll('[data-es]').forEach(el => {
-                el.innerText = isES ? el.dataset.es : el.dataset.en;
+        function applyLang() {
+            document.querySelectorAll('[data-es][data-en]').forEach(el => {
+                el.textContent = isES ? el.dataset.es : el.dataset.en;
             });
-            document.getElementById('langToggle').innerText = isES ? 'EN' : 'ES';
+            document.documentElement.lang = isES ? 'es' : 'en';
+            var esEl = document.getElementById('langES'), enEl = document.getElementById('langEN');
+            if (esEl && enEl) { esEl.className = isES ? 'on' : 'off'; enEl.className = isES ? 'off' : 'on'; }
+            try { localStorage.setItem('rehmat-lang', isES ? 'es' : 'en'); } catch(e) {}
         }
+        function toggleLang() { isES = !isES; applyLang(); }
+        document.getElementById('langToggle').addEventListener('click', toggleLang);
 
         function showView(viewId) {
             document.getElementById(viewId).scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         renderServices();
+        applyLang();
     </script>
 </body>
 </html>
